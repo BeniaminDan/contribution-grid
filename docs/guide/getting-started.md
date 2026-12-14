@@ -14,6 +14,16 @@ const data = await github.fetch({ user: "octocat", token: process.env.GITHUB_TOK
 
 That's the last twelve months. Pass `from` and `to` as `"YYYY-MM-DD"` for any other range.
 
+Not on GitHub? Every source returns the same data:
+
+```js
+import { gitlab, gitea, fromDays } from "contribution-grid";
+
+const lab = await gitlab.fetch({ user: "someone" }); // gitlab.com, or your own with baseUrl
+const berg = await gitea.fetch({ user: "someone", baseUrl: "https://codeberg.org" }); // Gitea, Forgejo, Codeberg
+const other = fromDays([{ date: "2026-03-02", count: 4 }]); // any other host, counted per day
+```
+
 GitHub's API needs a token, so run this on a server. Any classic token with no scopes reads public work. See [On a server](/guide/server) for ways to get the data to a page, and [Sources](/guide/sources) for GitLab, Gitea and fetching without a token.
 
 ## What you get

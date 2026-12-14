@@ -1,6 +1,6 @@
 # Sources
 
-Every source returns the same shape. Each one has `fetch`, which does everything, and `parse`, which reads an answer you fetched yourself.
+GitHub, GitLab, Gitea, Forgejo, Codeberg or any host you can get daily counts from: every source returns the same shape, so a graph built for one works for all. Each source has `fetch`, which does everything, and `parse`, which reads an answer you fetched yourself.
 
 | Source       | Gives                       | Token | Range         |
 | ------------ | --------------------------- | ----- | ------------- |
@@ -52,6 +52,10 @@ const data = await gitea.fetch({ user: "someone", baseUrl: "https://codeberg.org
 ```
 
 Pass `token` for a user whose activity isn't public, and `timeZone` to place each day.
+
+## Any other host
+
+Bitbucket, Sourcehut, an internal server: fetch its activity however it allows, count it per day, and pass the counts to `fromDays`. Everything else works the same. Pull requests for new sources are welcome.
 
 ## Your own data
 

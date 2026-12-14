@@ -38,6 +38,22 @@ GitHub's API needs a token, so fetch on a server: any classic token with no scop
 
 No token? `githubPage.fetch({ user })` reads the public profile calendar instead, with counts only.
 
+## Not only GitHub
+
+Every source returns the same data, so the rest of your code doesn't change:
+
+```js
+import { gitlab, gitea, fromDays, merge } from "contribution-grid";
+
+const lab = await gitlab.fetch({ user: "someone" }); // gitlab.com, or your own with baseUrl
+const berg = await gitea.fetch({ user: "someone", baseUrl: "https://codeberg.org" }); // Gitea, Forgejo, Codeberg
+const other = fromDays([{ date: "2026-03-02", count: 4 }]); // any other host, counted per day
+
+const everywhere = merge(data, lab, berg); // one graph for everywhere you work
+```
+
+Using another host? Fetch its daily counts and pass them to `fromDays`. Pull requests for new sources are welcome.
+
 ## Pieces
 
 | Function                         | What it does                                                   |

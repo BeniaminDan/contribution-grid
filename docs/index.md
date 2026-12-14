@@ -3,7 +3,7 @@ layout: home
 hero:
     name: contribution-grid
     text: Contribution graphs, drawn your way.
-    tagline: Fetch GitHub, GitLab or Gitea activity. Get back days, levels, streaks and grid positions. Draw anything.
+    tagline: Fetch activity from GitHub, GitLab, Gitea, Forgejo, Codeberg or any other host. Get back days, levels, streaks and grid positions. Draw anything.
     actions:
         - theme: brand
           text: Get started
