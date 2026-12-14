@@ -1,6 +1,6 @@
 {
     "name": "contribution-grid",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Contribution graphs your way. Fetch GitHub, GitLab or Gitea activity, then get levels, streaks and grid positions to draw any UI.",
     "keywords": [
         "contributions",
