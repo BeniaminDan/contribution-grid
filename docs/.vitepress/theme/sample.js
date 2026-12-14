@@ -47,7 +47,8 @@ function answer() {
         const count = active ? Math.round(random() * random() * 14 * spell) : 0;
         days.push({ date, contributionCount: count });
 
-        // Most of a day is commits; some days add a pull request or a review.
+        // Most of a day is commits, stamped at midnight Pacific as GitHub does;
+        // some days add a pull request or a review.
         const at = `${date}T12:00:00Z`;
         let left = count;
         if (left > 2 && random() < 0.3) {
@@ -58,7 +59,8 @@ function answer() {
             add(lists.reviews, REPOS[2], { occurredAt: at });
             left--;
         }
-        if (left > 0) add(lists.commits, i % 9 < 6 ? REPOS[0] : REPOS[1], { occurredAt: at, commitCount: left });
+        if (left > 0)
+            add(lists.commits, i % 9 < 6 ? REPOS[0] : REPOS[1], { occurredAt: `${date}T08:00:00Z`, commitCount: left });
     }
 
     const byRepo = (list) => [...list].map(([repository, nodes]) => ({ repository, contributions: { nodes } }));
