@@ -34,7 +34,7 @@ stats(data).streaks.longest; // { from: "2026-03-02", to: "2026-03-19", length: 
 layout(data).weeks; // [{ start: "2025-12-14", days: [null, day, day, ...] }, ...]
 ```
 
-GitHub's API needs a token, so fetch on a server: any classic token with no scopes reads public work. Send the data to the page as JSON, or run the GraphQL requests from any backend with `github.requests()` and read the answers in the browser with `github.parse()`.
+GitHub's API needs a token, so fetch on a server. A token with no extra permissions reads public work: a fine-grained one with public repositories only, or a classic one with no scopes. Send the data to the page as JSON, or run the GraphQL requests from any backend with `github.requests()` and read the answers in the browser with `github.parse()`.
 
 No token? `githubPage.fetch({ user })` reads the public profile calendar instead, with counts only.
 

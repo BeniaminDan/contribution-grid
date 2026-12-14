@@ -24,7 +24,7 @@ const berg = await gitea.fetch({ user: "someone", baseUrl: "https://codeberg.org
 const other = fromDays([{ date: "2026-03-02", count: 4 }]); // any other host, counted per day
 ```
 
-GitHub's API needs a token, so run this on a server. Any classic token with no scopes reads public work. See [On a server](/guide/server) for ways to get the data to a page, and [Sources](/guide/sources) for GitLab, Gitea and fetching without a token.
+GitHub's API needs a token, so run this on a server. A token with no extra permissions reads public work: a [fine-grained one](https://github.com/settings/personal-access-tokens/new) with public repositories only, or a classic one with no scopes. See [On a server](/guide/server) for ways to get the data to a page, and [Sources](/guide/sources) for GitLab, Gitea and fetching without a token.
 
 ## What you get
 

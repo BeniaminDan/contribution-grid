@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fromDays, gitea, githubPage, gitlab } from "../src/index.js";
+import { today, yearBefore } from "../src/dates.js";
 import { fakeFetch, fixture } from "./helpers.js";
 
 test("reads GitHub's profile calendar", () => {
@@ -36,10 +37,16 @@ test("reads GitLab's calendar and fits levels", () => {
     assert.equal(data.levels, 5);
 });
 
-test("GitLab's range defaults to a year ending on its last day", () => {
-    const data = gitlab.parse({ "2026-03-02": 4 });
-    assert.equal(data.to, "2026-03-02");
-    assert.equal(data.days.length, 365);
+test("GitLab and Gitea show the year up to today", () => {
+    const end = today();
+    for (const data of [gitlab.parse({ "2025-03-02": 4 }), gitea.parse([{ timestamp: 1, contributions: 1 }])]) {
+        assert.equal(data.to, end);
+        assert.equal(data.from, yearBefore(end));
+    }
+});
+
+test("a range can't end before it starts", () => {
+    assert.throws(() => fromDays([], { from: "2026-03-02", to: "2026-03-01" }), RangeError);
 });
 
 test("fetches GitLab from your own server", async () => {

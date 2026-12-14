@@ -65,6 +65,14 @@ test("places contributions on days in the given time zone", () => {
     assert.equal(data.days[2].kinds.pullRequests, 1);
 });
 
+test("commits stay on their own day in every time zone", () => {
+    for (const timeZone of ["UTC", "Pacific/Honolulu", "America/Los_Angeles", "Asia/Tokyo", "Pacific/Kiritimati"]) {
+        const data = github.parse(fixture("github.json"), { timeZone });
+        assert.equal(data.days[1].kinds.commits, 5, timeZone);
+        assert.equal(data.days[2].kinds.commits, 2, timeZone);
+    }
+});
+
 test("cuts the calendar to the range asked for", () => {
     const data = github.parse(fixture("github.json"), { from: "2026-03-02", to: "2026-03-03" });
     assert.deepEqual(
@@ -89,6 +97,48 @@ test("fetches every window with the token", async () => {
     assert.equal(data.days.length, 66);
 });
 
+test("asks again in halves when a list may be cut short", async () => {
+    const full = fixture("github.json");
+    const nodes = Array.from({ length: 100 }, () => ({ occurredAt: "2026-03-02T12:00:00Z" }));
+    full.data.user.contributionsCollection.pullRequestReviewContributionsByRepository[0] = {
+        repository: {
+            nameWithOwner: "octo/lamp",
+            name: "lamp",
+            url: "https://github.com/octo/lamp",
+            primaryLanguage: null,
+        },
+        contributions: { nodes },
+    };
+    const fetch = fakeFetch((url, init, index) => ({ body: index === 0 ? full : fixture("github.json") }));
+    await github.fetch({ user: "octo", token: "t", from: "2026-01-01", to: "2026-03-07", fetch });
+    const ranges = fetch.calls.map((call) => JSON.parse(call.init.body).variables);
+    assert.deepEqual(
+        ranges.map(({ from, to }) => [from.slice(0, 10), to.slice(0, 10)]),
+        [
+            ["2026-01-01", "2026-03-07"],
+            ["2026-01-01", "2026-02-02"],
+            ["2026-02-03", "2026-03-07"],
+        ],
+    );
+});
+
+test("a full list for a single day is read as it is", async () => {
+    const full = fixture("github.json");
+    full.data.user.contributionsCollection.commitContributionsByRepository = Array.from({ length: 100 }, (_, i) => ({
+        repository: {
+            nameWithOwner: `octo/r${i}`,
+            name: `r${i}`,
+            url: `https://github.com/octo/r${i}`,
+            primaryLanguage: null,
+        },
+        contributions: { nodes: [{ occurredAt: "2026-03-02T08:00:00Z", commitCount: 1 }] },
+    }));
+    const fetch = fakeFetch(() => ({ body: full }));
+    const data = await github.fetch({ user: "octo", token: "t", from: "2026-03-02", to: "2026-03-02", fetch });
+    assert.equal(fetch.calls.length, 1);
+    assert.ok(data.repos.some((repo) => repo.id === "octo/r99"));
+});
+
 test("says why GitHub refused", async () => {
     const fetch = fakeFetch(() => ({ status: 401, body: { message: "Bad credentials" } }));
     await assert.rejects(
@@ -102,7 +152,7 @@ function zero() {
     return { commits: 0, pullRequests: 0, issues: 0, reviews: 0, other: 0 };
 }
 
-test("windows that share a week keep each other's days", () => {
+test("a day in two answers is counted once", () => {
     const first = fixture("github.json");
     const second = fixture("github.json");
     for (const day of second.data.user.contributionsCollection.contributionCalendar.weeks[0].contributionDays) {

@@ -36,7 +36,7 @@ To see the requests your server should send:
 node -e 'import("contribution-grid").then(({ github }) => console.log(JSON.stringify(github.requests({ user: "octocat" }), null, 2)))'
 ```
 
-Each request covers at most 90 days. Post each one to `https://api.github.com/graphql` with the header `Authorization: bearer <token>`.
+Each request covers at most 90 days. Post each one to `https://api.github.com/graphql` with the header `Authorization: bearer <token>`. If a repo's list in an answer holds 100 entries, there may be more: send the same query again for each half of that range, and return those answers instead.
 
 ## Static sites
 

@@ -1,5 +1,5 @@
 import { build } from "../contributions.js";
-import { addDays, dateIn, today } from "../dates.js";
+import { dateIn, latest, today, yearBefore } from "../dates.js";
 import { request } from "./request.js";
 
 /** @typedef {import("../contributions.js").Contributions} Contributions */
@@ -9,8 +9,8 @@ import { request } from "./request.js";
 
 /**
  * @param {{ timestamp: number, contributions: number }[]} heatmap The API's answer.
- * @param {{ user?: string, from?: string, to?: string, timeZone?: string }} [options] `timeZone` places
- *   each timestamp on a day; UTC when left out.
+ * @param {{ user?: string, from?: string, to?: string, timeZone?: string }} [options] The year up to today
+ *   when `from` and `to` are left out. `timeZone` places each timestamp on a day; UTC when left out.
  * @returns {Contributions}
  */
 function parse(heatmap, options = {}) {
@@ -19,8 +19,8 @@ function parse(heatmap, options = {}) {
         const date = dateIn(timestamp * 1000, options.timeZone);
         days.set(date, { count: (days.get(date)?.count ?? 0) + contributions });
     }
-    const to = options.to ?? today(options.timeZone);
-    return build({ source: "gitea", user: options.user, from: options.from ?? addDays(to, -364), to, days });
+    const to = options.to ?? latest([...days.keys(), today(options.timeZone)]);
+    return build({ source: "gitea", user: options.user, from: options.from ?? yearBefore(to), to, days });
 }
 
 /**
@@ -28,7 +28,9 @@ function parse(heatmap, options = {}) {
  * @property {string} user
  * @property {string} baseUrl The instance, such as "https://codeberg.org".
  * @property {string} [token] Only for users whose activity isn't public.
- * @property {string} [timeZone]
+ * @property {string} [from] First day to keep, "YYYY-MM-DD". Gitea has the last year only.
+ * @property {string} [to] Last day to keep. Today when left out.
+ * @property {string} [timeZone] IANA name for placing each day. UTC when left out.
  * @property {typeof fetch} [fetch]
  * @property {AbortSignal} [signal]
  */
@@ -45,7 +47,8 @@ async function fetchContributions(options) {
         fetch: options.fetch,
         signal: options.signal,
     });
-    return parse(await response.json(), { user: options.user, timeZone: options.timeZone });
+    const { user, from, to, timeZone } = options;
+    return parse(await response.json(), { user, from, to, timeZone });
 }
 
 export const gitea = { parse, fetch: fetchContributions };

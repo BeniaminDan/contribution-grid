@@ -12,7 +12,7 @@ Everything is a named export of `contribution-grid`. Every function returns new 
 | `user`   | `string?`  |                                                                    |
 | `from`   | `string`   | First day, `"YYYY-MM-DD"`.                                         |
 | `to`     | `string`   | Last day.                                                          |
-| `years`  | `number[]` | Years with contributions, newest first.                            |
+| `years`  | `number[]` | Years with contributions, newest first. GitHub lists every year.   |
 | `levels` | `number`   | How many levels, 0 included.                                       |
 | `days`   | `Day[]`    | One per date from `from` to `to`, in order.                        |
 | `repos`  | `Repo[]`   | Busiest first. Empty when the source doesn't know them.            |
@@ -49,24 +49,24 @@ Everything is a named export of `contribution-grid`. Every function returns new 
 
 Returns `Promise<Contributions>`.
 
-| Option     | Default                            | Notes                                          |
-| ---------- | ---------------------------------- | ---------------------------------------------- |
-| `user`     |                                    | GitHub login. Required.                        |
-| `token`    |                                    | Required. Any classic token reads public work. |
-| `from`     | A year before `to`                 | `"YYYY-MM-DD"`.                                |
-| `to`       | Today                              |                                                |
-| `timeZone` | `"UTC"`                            | Places each contribution on a day.             |
-| `endpoint` | `"https://api.github.com/graphql"` | For GitHub Enterprise.                         |
-| `fetch`    | `globalThis.fetch`                 |                                                |
-| `signal`   |                                    | An `AbortSignal`.                              |
+| Option     | Default                            | Notes                                           |
+| ---------- | ---------------------------------- | ----------------------------------------------- |
+| `user`     |                                    | GitHub login. Required.                         |
+| `token`    |                                    | Required. No extra permissions needed.          |
+| `from`     | A year before `to`                 | `"YYYY-MM-DD"`.                                 |
+| `to`       | Today                              |                                                 |
+| `timeZone` | `"UTC"`                            | Where the person works, such as `"Asia/Tokyo"`. |
+| `endpoint` | `"https://api.github.com/graphql"` | For GitHub Enterprise.                          |
+| `fetch`    | `globalThis.fetch`                 |                                                 |
+| `signal`   |                                    | An `AbortSignal`.                               |
 
 ### `github.requests(options)`
 
-The GraphQL requests for a range, as `{ query, variables }[]`, one per 90 days. Takes `user`, `from`, `to` and `timeZone`.
+The GraphQL requests for a range, as `{ query, variables }[]`, one per 90 days. Takes `user`, `from`, `to` and `timeZone`. When a repo's list in an answer holds 100 entries, ask for that range again in two halves, as `fetch` does.
 
 ### `github.parse(answers, options?)`
 
-Reads GitHub's answers, one or an array. `options.from` and `options.to` cut the days to a range, and `options.timeZone` places each contribution on a day.
+Reads GitHub's answers, one or an array. `options.from` and `options.to` cut the days to a range, and `options.timeZone` places pull requests, issues and reviews on days.
 
 ### `githubPage.fetch(options)` and `githubPage.parse(pages, options?)`
 
@@ -74,11 +74,11 @@ GitHub's public profile calendar. Options: `user`, `from`, `to`, `baseUrl`, `fet
 
 ### `gitlab.fetch(options)` and `gitlab.parse(calendar, options?)`
 
-Options: `user`, `baseUrl` (default `"https://gitlab.com"`), `fetch`, `signal`. The last year, counts only.
+Options: `user`, `baseUrl` (default `"https://gitlab.com"`), `from`, `to`, `timeZone`, `fetch`, `signal`. Counts only. GitLab shares the last year, so the range defaults to a year ago until today.
 
 ### `gitea.fetch(options)` and `gitea.parse(heatmap, options?)`
 
-Options: `user`, `baseUrl` (required), `token`, `timeZone`, `fetch`, `signal`. Counts only.
+Options: `user`, `baseUrl` (required), `token`, `from`, `to`, `timeZone`, `fetch`, `signal`. Counts only. The range defaults to a year ago until today.
 
 ### `fromDays(list, options?)`
 
@@ -120,7 +120,7 @@ A scale is any function `(counts) => ({ levels, level: (count) => number })`.
 
 ### `stats(data, options?)`
 
-`options.weekStart`: 0 for Sunday (default) or 1 for Monday.
+`options.weekStart`: 0 for Sunday (the default), 1 for Monday, up to 6 for Saturday.
 
 | Field            | Notes                                                          |
 | ---------------- | -------------------------------------------------------------- |
@@ -141,7 +141,7 @@ The current streak ends on the last day, or the day before it, so a day that isn
 
 ### `layout(data, options?)`
 
-Options: `weekStart` (0 or 1), `locale` (default `"en"`).
+Options: `weekStart` (0 for Sunday to 6 for Saturday), `locale` (default `"en"`).
 
 | Field      | Notes                                                                         |
 | ---------- | ----------------------------------------------------------------------------- |

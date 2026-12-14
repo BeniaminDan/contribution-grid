@@ -15,12 +15,19 @@ export { cells } from "./cells.js";
  * @typedef {import("./contributions.js").Day} Day
  * @typedef {import("./contributions.js").Repo} Repo
  * @typedef {import("./contributions.js").Kinds} Kinds
+ * @typedef {import("./contributions.js").DayKinds} DayKinds
+ * @typedef {import("./contributions.js").RepoCount} RepoCount
+ * @typedef {import("./contributions.js").Language} Language
+ * @typedef {import("./filter.js").FilterOptions} FilterOptions
  * @typedef {import("./levels.js").Scale} Scale
  * @typedef {import("./levels.js").LegendEntry} LegendEntry
  * @typedef {import("./stats.js").Stats} Stats
  * @typedef {import("./stats.js").Streak} Streak
  * @typedef {import("./layout.js").Grid} Grid
  * @typedef {import("./layout.js").Week} Week
+ * @typedef {import("./layout.js").MonthLabel} MonthLabel
  * @typedef {import("./layout.js").MonthBlock} MonthBlock
+ * @typedef {import("./layout.js").LayoutOptions} LayoutOptions
  * @typedef {import("./cells.js").Cell} Cell
+ * @typedef {import("./cells.js").CellsOptions} CellsOptions
  */

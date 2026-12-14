@@ -1,4 +1,4 @@
-import { eachDate } from "./dates.js";
+import { eachDate, toTime } from "./dates.js";
 import { levels, quantiles } from "./levels.js";
 
 /**
@@ -57,7 +57,7 @@ import { levels, quantiles } from "./levels.js";
  * @property {string} [user]
  * @property {string} from First day, "YYYY-MM-DD".
  * @property {string} to Last day, "YYYY-MM-DD".
- * @property {number[]} years Years with contributions, newest first.
+ * @property {number[]} years Years with contributions, newest first. GitHub lists every year, not just the range.
  * @property {number} levels How many levels there are, 0 included.
  * @property {Day[]} days One per date from `from` to `to`, in order.
  * @property {Repo[]} repos Busiest first. Empty when the source doesn't know them.
@@ -107,6 +107,9 @@ export function sumKinds(kinds) {
  * @returns {Contributions}
  */
 export function build(parts) {
+    if (toTime(parts.from) > toTime(parts.to)) {
+        throw new RangeError(`The range starts after it ends: ${parts.from} to ${parts.to}`);
+    }
     const detailed = Boolean(parts.repos);
     const totals = new Map();
 

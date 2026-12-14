@@ -28,7 +28,7 @@ import { daysBetween, startOfWeek, weekday } from "./dates.js";
 
 /**
  * @param {Contributions} data
- * @param {{ weekStart?: number }} [options] `weekStart` is 0 for Sunday (the default) or 1 for Monday.
+ * @param {{ weekStart?: number }} [options] `weekStart` is 0 for Sunday (the default) to 6 for Saturday.
  * @returns {Stats}
  */
 export function stats(data, options = {}) {

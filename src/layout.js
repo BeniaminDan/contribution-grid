@@ -26,7 +26,7 @@ import { startOfWeek, weekday } from "./dates.js";
 
 /**
  * @typedef {object} LayoutOptions
- * @property {number} [weekStart] 0 for Sunday (the default) or 1 for Monday.
+ * @property {number} [weekStart] 0 for Sunday (the default), 1 for Monday, up to 6 for Saturday.
  * @property {string} [locale] For month and weekday names. "en" when left out.
  */
 

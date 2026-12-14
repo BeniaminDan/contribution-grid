@@ -82,6 +82,16 @@ export function dateIn(instant, timeZone = "UTC") {
     return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+/**
+ * The date whose UTC midnight is nearest to an instant, for timestamps that
+ * stand for a whole day.
+ *
+ * @param {string | number | Date} instant
+ */
+export function nearestDate(instant) {
+    return fromTime(Math.round(new Date(instant).getTime() / DAY) * DAY);
+}
+
 /** @param {string} [timeZone] */
 export function today(timeZone) {
     return dateIn(Date.now(), timeZone);
@@ -97,6 +107,15 @@ export function yearBefore(to) {
     const [year, month, day] = to.split("-").map(Number);
     const time = Date.UTC(year - 1, month - 1, day);
     return fromTime(time + DAY);
+}
+
+/**
+ * The last of some dates.
+ *
+ * @param {string[]} dates
+ */
+export function latest(dates) {
+    return dates.reduce((a, b) => (b > a ? b : a));
 }
 
 const formatters = new Map();
