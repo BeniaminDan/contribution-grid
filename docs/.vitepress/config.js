@@ -1,19 +1,37 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import llms from "vitepress-plugin-llms";
 
 export default defineConfig({
     title: "contribution-grid",
-    description: "Contribution graphs, drawn your way. Headless data for GitHub, GitLab and Gitea activity.",
+    description: "Headless data for contribution graphs from GitHub, GitLab, Gitea or any git host. Draw them any way.",
     base: "/contribution-grid/",
     cleanUrls: true,
     lastUpdated: true,
     appearance: false,
-    markdown: { theme: "github-light" },
-    vite: { plugins: [llms()] },
+    head: [
+        ["link", { rel: "icon", href: "/contribution-grid/favicon.svg" }],
+        [
+            "link",
+            {
+                rel: "preload",
+                href: "/contribution-grid/fonts/syne.woff2",
+                as: "font",
+                type: "font/woff2",
+                crossorigin: "",
+            },
+        ],
+    ],
+    markdown: { theme: "github-dark" },
+    vite: {
+        plugins: [llms()],
+        resolve: { alias: { "contribution-grid": fileURLToPath(new URL("../../src/index.js", import.meta.url)) } },
+    },
     themeConfig: {
         nav: [
             { text: "Guide", link: "/guide/getting-started" },
             { text: "API", link: "/api" },
+            { text: "Examples", link: "/examples" },
         ],
         sidebar: [
             {
@@ -28,7 +46,10 @@ export default defineConfig({
             },
             {
                 text: "Reference",
-                items: [{ text: "API", link: "/api" }],
+                items: [
+                    { text: "API", link: "/api" },
+                    { text: "Examples", link: "/examples" },
+                ],
             },
         ],
         socialLinks: [{ icon: "github", link: "https://github.com/BeniaminDan/contribution-grid" }],
