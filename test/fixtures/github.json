@@ -1,0 +1,84 @@
+{
+    "data": {
+        "user": {
+            "login": "octo",
+            "contributionsCollection": {
+                "contributionYears": [2026, 2025],
+                "restrictedContributionsCount": 2,
+                "contributionCalendar": {
+                    "weeks": [
+                        {
+                            "contributionDays": [
+                                { "date": "2026-03-01", "contributionCount": 0 },
+                                { "date": "2026-03-02", "contributionCount": 7 },
+                                { "date": "2026-03-03", "contributionCount": 3 },
+                                { "date": "2026-03-04", "contributionCount": 0 },
+                                { "date": "2026-03-05", "contributionCount": 1 },
+                                { "date": "2026-03-06", "contributionCount": 4 },
+                                { "date": "2026-03-07", "contributionCount": 2 }
+                            ]
+                        }
+                    ]
+                },
+                "commitContributionsByRepository": [
+                    {
+                        "repository": {
+                            "nameWithOwner": "octo/lamp",
+                            "name": "lamp",
+                            "url": "https://github.com/octo/lamp",
+                            "primaryLanguage": { "name": "JavaScript", "color": "#f1e05a" }
+                        },
+                        "contributions": {
+                            "nodes": [
+                                { "occurredAt": "2026-03-02T08:00:00Z", "commitCount": 5 },
+                                { "occurredAt": "2026-03-06T08:00:00Z", "commitCount": 3 }
+                            ]
+                        }
+                    },
+                    {
+                        "repository": {
+                            "nameWithOwner": "octo/notes",
+                            "name": "notes",
+                            "url": "https://github.com/octo/notes",
+                            "primaryLanguage": null
+                        },
+                        "contributions": { "nodes": [{ "occurredAt": "2026-03-03T08:00:00Z", "commitCount": 2 }] }
+                    }
+                ],
+                "pullRequestContributionsByRepository": [
+                    {
+                        "repository": {
+                            "nameWithOwner": "octo/lamp",
+                            "name": "lamp",
+                            "url": "https://github.com/octo/lamp",
+                            "primaryLanguage": { "name": "JavaScript", "color": "#f1e05a" }
+                        },
+                        "contributions": { "nodes": [{ "occurredAt": "2026-03-02T23:30:00Z" }] }
+                    }
+                ],
+                "issueContributionsByRepository": [
+                    {
+                        "repository": {
+                            "nameWithOwner": "friend/kite",
+                            "name": "kite",
+                            "url": "https://github.com/friend/kite",
+                            "primaryLanguage": { "name": "Go", "color": "#00ADD8" }
+                        },
+                        "contributions": { "nodes": [{ "occurredAt": "2026-03-05T12:00:00Z" }] }
+                    }
+                ],
+                "pullRequestReviewContributionsByRepository": [
+                    {
+                        "repository": {
+                            "nameWithOwner": "friend/kite",
+                            "name": "kite",
+                            "url": "https://github.com/friend/kite",
+                            "primaryLanguage": { "name": "Go", "color": "#00ADD8" }
+                        },
+                        "contributions": { "nodes": [{ "occurredAt": "2026-03-07T10:00:00Z" }] }
+                    }
+                ]
+            }
+        }
+    }
+}

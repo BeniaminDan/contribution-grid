@@ -1,0 +1,15 @@
+{
+    "include": ["src"],
+    "compilerOptions": {
+        "allowJs": true,
+        "checkJs": true,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "outDir": "types",
+        "target": "es2022",
+        "module": "nodenext",
+        "lib": ["es2023", "dom"],
+        "strict": false,
+        "skipLibCheck": true
+    }
+}
