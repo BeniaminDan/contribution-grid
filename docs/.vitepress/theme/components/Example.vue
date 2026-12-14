@@ -6,5 +6,5 @@ const item = gallery.find((entry) => entry.id === props.id);
 </script>
 
 <template>
-    <figure class="box example" v-html="item.large()" />
+    <figure class="cg-box example" v-html="item.large()" />
 </template>

@@ -28,23 +28,23 @@ const figures = [
                     then draw squares, dots, a city, anything.
                 </p>
                 <div class="actions">
-                    <a class="button blue" :href="withBase('/guide/getting-started')">Get started</a>
-                    <code class="button">npm i contribution-grid</code>
+                    <a class="cg-button blue" :href="withBase('/guide/getting-started')">Get started</a>
+                    <code class="cg-button">npm i contribution-grid</code>
                 </div>
             </div>
-            <figure class="box skyline">
-                <span class="tag">six months, as a city</span>
+            <figure class="cg-box skyline">
+                <span class="cg-tag">six months, as a city</span>
                 <div v-html="skyline" />
             </figure>
         </section>
 
         <div class="hosts">
             <b>Works with</b>
-            <a v-for="host in HOSTS" :key="host" class="tag" :href="withBase('/guide/sources')">{{ host }}</a>
+            <a v-for="host in HOSTS" :key="host" class="cg-tag" :href="withBase('/guide/sources')">{{ host }}</a>
         </div>
 
         <div class="figures">
-            <div v-for="figure in figures" :key="figure.label" class="box" :class="figure.tone">
+            <div v-for="figure in figures" :key="figure.label" class="cg-box" :class="figure.tone">
                 <b>{{ figure.value }}</b>
                 <span>{{ figure.label }}</span>
             </div>
@@ -55,7 +55,7 @@ const figures = [
             Same data, nine pictures. Each one is a few lines on top of the API: open one to see its code.
         </p>
         <div class="gallery">
-            <a v-for="item in gallery" :key="item.id" class="box card" :href="withBase(`/examples#${item.id}`)">
+            <a v-for="item in gallery" :key="item.id" class="cg-box cg-card" :href="withBase(`/examples#${item.id}`)">
                 <div class="picture" v-html="item.small()" />
                 <h3>{{ item.title }}</h3>
                 <code>{{ item.call }}</code>
