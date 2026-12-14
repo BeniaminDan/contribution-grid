@@ -4,7 +4,7 @@
 
 Contribution graphs, drawn your way.
 
-[Documentation](https://beniamindan.github.io/contribution-grid/) · [API](https://beniamindan.github.io/contribution-grid/api)
+[Documentation](https://beniamindan.github.io/contribution-grid/) · [Examples](https://beniamindan.github.io/contribution-grid/examples) · [API](https://beniamindan.github.io/contribution-grid/api)
 
 </div>
 
