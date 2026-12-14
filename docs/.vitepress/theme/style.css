@@ -62,14 +62,14 @@
 
 /* Shared pieces */
 
-.box {
+.cg-box {
     border: var(--edge);
     border-radius: 20px;
     background: #fff;
     box-shadow: var(--lift);
 }
 
-.tag {
+.cg-tag {
     display: inline-block;
     border: 2.5px solid var(--ink);
     border-radius: 99px;
@@ -81,7 +81,7 @@
     text-decoration: none;
 }
 
-.button {
+.cg-button {
     display: inline-block;
     border: var(--edge);
     border-radius: 14px;
@@ -97,18 +97,18 @@
         box-shadow 0.12s;
 }
 
-.button.blue {
+.cg-button.blue {
     background: var(--blue);
     color: #fff;
 }
 
-a.button:hover,
-a.card:hover {
+a.cg-button:hover,
+a.cg-card:hover {
     transform: translate(-2px, -2px);
     box-shadow: 8px 8px 0 var(--ink);
 }
 
-code.button {
+code.cg-button {
     font-family: var(--vp-font-family-mono);
     font-weight: 500;
     font-size: 13px;
@@ -159,6 +159,14 @@ code.button {
 .VPNavBarMenuLink.active {
     background: var(--orange);
     color: var(--ink) !important;
+}
+
+/* Outline: long headings wrap instead of being cut off. */
+
+.VPDocAsideOutline .outline-link {
+    white-space: normal;
+    line-height: 1.4;
+    padding: 4px 0;
 }
 
 /* Sidebar */
@@ -231,14 +239,21 @@ code.button {
     color: #8c857c;
 }
 
-.vp-doc table {
-    border-collapse: separate;
-    border-spacing: 0;
+.vp-doc .table {
+    margin: 20px 0;
+    overflow-x: auto;
     border: var(--edge);
     border-radius: 14px;
-    overflow: hidden;
     background: #fff;
     box-shadow: var(--lift);
+}
+
+.vp-doc .table table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 .vp-doc th {
@@ -251,6 +266,11 @@ code.button {
 .vp-doc td {
     border: 0;
     border-bottom: 1.5px solid var(--ink);
+    vertical-align: top;
+}
+
+.vp-doc .table code {
+    white-space: nowrap;
 }
 
 .vp-doc tr:last-child td {
@@ -334,7 +354,7 @@ code.button {
     background: var(--yellow);
 }
 
-.home .skyline .tag {
+.home .skyline .cg-tag {
     position: absolute;
     top: 16px;
     left: 16px;
@@ -360,7 +380,7 @@ code.button {
     margin-top: 40px;
 }
 
-.home .figures .box {
+.home .figures .cg-box {
     padding: 20px;
 }
 
@@ -390,10 +410,11 @@ code.button {
 }
 
 .home h2 {
-    margin: 80px 0 8px;
+    margin: 80px 0 12px;
     font-family: "Syne", sans-serif;
     font-weight: 800;
     font-size: 52px;
+    line-height: 1;
     letter-spacing: -0.02em;
     text-transform: uppercase;
 }
@@ -411,7 +432,7 @@ code.button {
     margin-top: 30px;
 }
 
-.home .card {
+.home .cg-card {
     display: flex;
     flex-direction: column;
     padding: 18px;
@@ -439,14 +460,14 @@ code.button {
     max-height: 100%;
 }
 
-.home .card h3 {
+.home .cg-card h3 {
     margin-top: 14px;
     font-family: "Syne", sans-serif;
     font-weight: 800;
     font-size: 19px;
 }
 
-.home .card code {
+.home .cg-card code {
     margin-top: 6px;
     font-family: var(--vp-font-family-mono);
     font-size: 11.5px;
@@ -471,6 +492,10 @@ code.button {
     .home .hero {
         grid-template-columns: 1fr;
     }
+
+    .home .figures {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 @media (max-width: 640px) {
@@ -482,9 +507,17 @@ code.button {
         grid-template-columns: 1fr;
     }
 
+    .home h1 {
+        font-size: clamp(30px, 10.5vw, 44px);
+    }
+
     .home h1 mark {
         padding: 0 8px;
         box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .VPNavBarTitle .title {
+        font-size: 15px;
     }
 
     .home .lead {
@@ -496,7 +529,7 @@ code.button {
         gap: 12px;
     }
 
-    .home .figures .box {
+    .home .figures .cg-box {
         padding: 14px;
     }
 
@@ -516,5 +549,15 @@ code.button {
 
     .vp-doc h1 {
         font-size: 34px;
+    }
+
+    .vp-doc th,
+    .vp-doc td {
+        padding: 8px 10px;
+    }
+
+    /* Room for the language label above the first line. */
+    .vp-doc div[class*="language-"] pre {
+        padding-top: 34px;
     }
 }

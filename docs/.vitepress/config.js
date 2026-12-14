@@ -22,7 +22,14 @@ export default defineConfig({
             },
         ],
     ],
-    markdown: { theme: "github-dark" },
+    markdown: {
+        theme: "github-dark",
+        // A frame around each table, so a wide one scrolls inside it on phones.
+        config(md) {
+            md.renderer.rules.table_open = () => '<div class="table"><table>\n';
+            md.renderer.rules.table_close = () => "</table></div>\n";
+        },
+    },
     vite: {
         plugins: [llms()],
         resolve: { alias: { "contribution-grid": fileURLToPath(new URL("../../src/index.js", import.meta.url)) } },
